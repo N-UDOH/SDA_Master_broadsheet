@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Vertical header text for exact JSS and SS printed result sheets */
+.vertical-header {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+/* Remove number input spinners inside spreadsheet cells */
+input[type="number"].sheet-input::-webkit-inner-spin-button,
+input[type="number"].sheet-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"].sheet-input {
+  -moz-appearance: textfield;
+}
+
+/* Exact paper sheet rendering */
+.report-sheet {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111827;
+  background: #ffffff;
+  width: 210mm;
+  min-height: 297mm;
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.report-sheet-jss {
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+.report-sheet-jss .sans-label {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 5mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .report-sheet {
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+  }
+
+  .report-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .report-page-break:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
+
+/* Broadsheet landscape printing */
+@media print {
+  body.print-broadsheet {
+    font-size: 9pt;
+  }
+
+  .exam-protected {
+    display: none !important;
+  }
+}
+
+/* Lock student exam questions against text selection, highlight, and long-press copy */
+.exam-protected,
+.exam-protected * {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+}
+

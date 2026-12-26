@@ -1,0 +1,925 @@
+# dashboard/templates/dashboard/base.html
+
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    {% block title %}
+        DeepFiok-AI
+    {% endblock %}
+</title>
+
+
+<style>
+
+    :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --sidebar: #0f172a;
+        --sidebar-hover: #1e293b;
+        --background: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --success: #16a34a;
+        --warning: #d97706;
+        --danger: #dc2626;
+    }
+
+
+    * {
+        box-sizing: border-box;
+    }
+
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+    }
+
+
+    body {
+        font-family:
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            Arial,
+            sans-serif;
+
+        background: var(--background);
+
+        color: var(--text);
+    }
+
+
+    /* =====================================================
+       LAYOUT
+       ===================================================== */
+
+    .layout {
+        display: flex;
+        min-height: 100vh;
+    }
+
+
+    /* =====================================================
+       SIDEBAR
+       ===================================================== */
+
+    .sidebar {
+        width: 250px;
+
+        background: var(--sidebar);
+        color: white;
+
+        position: fixed;
+
+        left: 0;
+        top: 0;
+        bottom: 0;
+
+        overflow-y: auto;
+
+        z-index: 1000;
+
+        scrollbar-width: thin;
+    }
+
+
+    .sidebar-brand {
+        padding: 24px 22px;
+
+        border-bottom:
+            1px solid
+            rgba(255,255,255,0.08);
+    }
+
+
+    .sidebar-brand h2 {
+        margin: 0;
+
+        font-size: 20px;
+
+        letter-spacing: -0.3px;
+    }
+
+
+    .sidebar-brand span {
+        display: block;
+
+        margin-top: 5px;
+
+        color: #94a3b8;
+
+        font-size: 12px;
+    }
+
+
+    .sidebar-section {
+        padding: 20px 14px 8px;
+
+        color: #64748b;
+
+        text-transform: uppercase;
+
+        font-size: 10px;
+
+        font-weight: 700;
+
+        letter-spacing: 1px;
+    }
+
+
+    .nav-item {
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        margin: 3px 10px;
+
+        padding: 11px 12px;
+
+        border-radius: 8px;
+
+        color: #cbd5e1;
+
+        text-decoration: none;
+
+        font-size: 14px;
+
+        transition:
+            background 0.2s,
+            color 0.2s,
+            transform 0.2s;
+    }
+
+
+    .nav-item:hover {
+        background: var(--sidebar-hover);
+
+        color: white;
+
+        transform: translateX(2px);
+    }
+
+
+    .nav-item.active {
+        background: var(--primary);
+
+        color: white;
+    }
+
+
+    .nav-icon {
+        width: 22px;
+
+        min-width: 22px;
+
+        text-align: center;
+
+        font-size: 16px;
+    }
+
+
+    .nav-text {
+        white-space: nowrap;
+    }
+
+
+    /* =====================================================
+       MAIN
+       ===================================================== */
+
+    .main {
+        margin-left: 250px;
+
+        width: calc(100% - 250px);
+
+        min-height: 100vh;
+    }
+
+
+    /* =====================================================
+       TOPBAR
+       ===================================================== */
+
+    .topbar {
+        height: 72px;
+
+        background: white;
+
+        border-bottom:
+            1px solid
+            var(--border);
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        padding: 0 30px;
+
+        position: sticky;
+
+        top: 0;
+
+        z-index: 900;
+    }
+
+
+    .topbar-title {
+        font-size: 15px;
+
+        color: var(--muted);
+
+        font-weight: 500;
+    }
+
+
+    .user-area {
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+    }
+
+
+    .user-avatar {
+        width: 38px;
+
+        height: 38px;
+
+        border-radius: 50%;
+
+        background: var(--primary);
+
+        color: white;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-weight: 700;
+    }
+
+
+    .user-details {
+        line-height: 1.3;
+    }
+
+
+    .user-name {
+        font-size: 14px;
+
+        font-weight: 600;
+    }
+
+
+    .user-role {
+        font-size: 11px;
+
+        color: var(--muted);
+    }
+
+
+    /* =====================================================
+       CONTENT
+       ===================================================== */
+
+    .content {
+        padding: 30px;
+
+        max-width: 1600px;
+
+        margin: 0 auto;
+    }
+
+
+    /* =====================================================
+       COMMON COMPONENTS
+       ===================================================== */
+
+    .page-header {
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+        margin-bottom: 28px;
+    }
+
+
+    .page-header h1 {
+        margin: 0;
+
+        font-size: 28px;
+
+        letter-spacing: -0.5px;
+    }
+
+
+    .page-header p {
+        margin: 7px 0 0;
+
+        color: var(--muted);
+
+        font-size: 14px;
+    }
+
+
+    .scope-badge {
+        background: #dbeafe;
+
+        color: #1d4ed8;
+
+        padding: 8px 13px;
+
+        border-radius: 20px;
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+        white-space: nowrap;
+    }
+
+
+    .panel {
+        background: white;
+
+        border:
+            1px solid
+            var(--border);
+
+        border-radius: 12px;
+
+        overflow: hidden;
+    }
+
+
+    .panel-header {
+        padding: 18px 20px;
+
+        border-bottom:
+            1px solid
+            var(--border);
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+    }
+
+
+    .panel-title {
+        margin: 0;
+
+        font-size: 16px;
+
+        font-weight: 700;
+    }
+
+
+    .panel-subtitle {
+        margin-top: 4px;
+
+        font-size: 12px;
+
+        color: var(--muted);
+    }
+
+
+    .panel-body {
+        padding: 20px;
+    }
+
+
+    .empty {
+        color: var(--muted);
+
+        font-size: 13px;
+
+        padding: 15px 0;
+    }
+
+
+    /* =====================================================
+       MOBILE SIDEBAR
+       ===================================================== */
+
+    @media (max-width: 760px) {
+
+        .sidebar {
+            width: 70px;
+        }
+
+
+        .sidebar-brand {
+            padding: 20px 10px;
+
+            text-align: center;
+        }
+
+
+        .sidebar-brand h2 {
+            font-size: 14px;
+        }
+
+
+        .sidebar-brand span,
+        .nav-text,
+        .sidebar-section {
+            display: none;
+        }
+
+
+        .nav-item {
+            justify-content: center;
+
+            margin: 5px;
+        }
+
+
+        .main {
+            margin-left: 70px;
+
+            width:
+                calc(100% - 70px);
+        }
+
+
+        .topbar {
+            padding: 0 15px;
+        }
+
+
+        .content {
+            padding: 20px 15px;
+        }
+
+
+        .user-details {
+            display: none;
+        }
+
+
+        .page-header {
+            flex-direction: column;
+        }
+
+    }
+
+
+</style>
+
+{% block extra_css %}
+{% endblock %}
+```
+
+</head>
+
+<body>
+
+<div class="layout">
+
+```
+<!-- =====================================================
+     SIDEBAR
+     ===================================================== -->
+
+<aside class="sidebar">
+
+
+    <!-- =================================================
+         BRAND
+         ================================================= -->
+
+    <div class="sidebar-brand">
+
+        <h2>
+            DeepFiok-AI
+        </h2>
+
+        <span>
+            School Management Platform
+        </span>
+
+    </div>
+
+
+    <!-- =================================================
+         MAIN
+         ================================================= -->
+
+    <div class="sidebar-section">
+        Main
+    </div>
+
+
+    <!-- DASHBOARD -->
+
+    <a
+        href="{% url 'dashboard:dashboard' %}"
+        class="nav-item
+        {% if request.resolver_match.app_name == 'dashboard' %}
+            active
+        {% endif %}"
+    >
+
+        <span class="nav-icon">
+            ⌂
+        </span>
+
+        <span class="nav-text">
+            Dashboard
+        </span>
+
+    </a>
+
+
+    <!-- =================================================
+         MANAGEMENT
+         ================================================= -->
+
+    <div class="sidebar-section">
+        Management
+    </div>
+
+
+    <!-- SCHOOLS -->
+
+    <a
+        href="{% url 'schools:list' %}"
+        class="nav-item
+        {% if request.resolver_match.app_name == 'schools' %}
+            active
+        {% endif %}"
+    >
+
+        <span class="nav-icon">
+            ▣
+        </span>
+
+        <span class="nav-text">
+            Schools
+        </span>
+
+    </a>
+
+
+    <!-- STUDENTS -->
+
+    <a
+        href="{% url 'students:list' %}"
+        class="nav-item
+        {% if request.resolver_match.app_name == 'students' %}
+            active
+        {% endif %}"
+    >
+
+        <span class="nav-icon">
+            ♙
+        </span>
+
+        <span class="nav-text">
+            Students
+        </span>
+
+    </a>
+
+
+    <!-- TEACHERS -->
+
+    <a
+        href="{% url 'teachers:list' %}"
+        class="nav-item
+        {% if request.resolver_match.app_name == 'teachers' %}
+            active
+        {% endif %}"
+    >
+
+        <span class="nav-icon">
+            ♟
+        </span>
+
+        <span class="nav-text">
+            Teachers
+        </span>
+
+    </a>
+
+
+    <!-- PARENTS -->
+
+    <a
+        href="{% url 'parents_app:list' %}"
+        class="nav-item
+        {% if request.resolver_match.app_name == 'parents_app' %}
+            active
+        {% endif %}"
+    >
+
+        <span class="nav-icon">
+            ♧
+        </span>
+
+        <span class="nav-text">
+            Parents
+        </span>
+
+    </a>
+
+
+    <!-- =================================================
+         ACADEMICS
+         ================================================= -->
+
+    <div class="sidebar-section">
+        Academics
+    </div>
+
+
+    <!-- SUBJECTS -->
+
+    <a
+        href="{% url 'academics:list' %}"
+        class="nav-item
+        {% if request.resolver_match.app_name == 'academics' %}
+            active
+        {% endif %}"
+    >
+
+        <span class="nav-icon">
+            ▤
+        </span>
+
+        <span class="nav-text">
+            Subjects
+        </span>
+
+    </a>
+
+
+    <!-- ATTENDANCE -->
+
+    <a
+        href="{% url 'attendance:list' %}"
+        class="nav-item
+        {% if request.resolver_match.app_name == 'attendance' %}
+            active
+        {% endif %}"
+    >
+
+        <span class="nav-icon">
+            ✓
+        </span>
+
+        <span class="nav-text">
+            Attendance
+        </span>
+
+    </a>
+
+
+    <!-- =================================================
+         EXAMINATIONS
+         ================================================= -->
+
+    <a
+        href="{% url 'examinations:dashboard' %}"
+        class="nav-item
+        {% if request.resolver_match.app_name == 'examinations' %}
+            active
+        {% endif %}"
+    >
+
+        <span class="nav-icon">
+            ▦
+        </span>
+
+        <span class="nav-text">
+            Examinations
+        </span>
+
+    </a>
+
+
+    <!-- =================================================
+         PLATFORM
+         ================================================= -->
+
+    <div class="sidebar-section">
+        Platform
+    </div>
+
+
+    <!-- ANALYTICS -->
+
+    <a
+        href="{% url 'examinations:analytics_dashboard' %}"
+        class="nav-item
+        {% if request.resolver_match.app_name == 'examinations' and request.path|slice:'-10:' == '/analytics/' %}
+            active
+        {% endif %}"
+    >
+
+        <span class="nav-icon">
+            ◈
+        </span>
+
+        <span class="nav-text">
+            Analytics
+        </span>
+
+    </a>
+
+
+    <!-- AI CENTRE -->
+
+    <a
+        href="#"
+        class="nav-item"
+        title="AI Centre coming soon"
+    >
+
+        <span class="nav-icon">
+            ✧
+        </span>
+
+        <span class="nav-text">
+            AI Centre
+        </span>
+
+    </a>
+
+
+    <!-- SETTINGS -->
+
+    <a
+        href="#"
+        class="nav-item"
+        title="Settings coming soon"
+    >
+
+        <span class="nav-icon">
+            ⚙
+        </span>
+
+        <span class="nav-text">
+            Settings
+        </span>
+
+    </a>
+
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN APPLICATION AREA
+     ===================================================== -->
+
+<main class="main">
+
+
+    <!-- =================================================
+         TOPBAR
+         ================================================= -->
+
+    <header class="topbar">
+
+
+        <div class="topbar-title">
+
+            {% block topbar_title %}
+
+                {% if dashboard_scope == "platform" %}
+
+                    Platform Administration
+
+                {% else %}
+
+                    School Administration
+
+                {% endif %}
+
+            {% endblock %}
+
+        </div>
+
+
+        <!-- =================================================
+             USER AREA
+             ================================================= -->
+
+        <div class="user-area">
+
+
+            <div class="user-avatar">
+
+                {% if request.user.is_authenticated %}
+
+                    {{ request.user.username|first|upper }}
+
+                {% else %}
+
+                    ?
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="user-details">
+
+                <div class="user-name">
+
+                    {% if request.user.is_authenticated %}
+
+                        {{ request.user.get_full_name|default:request.user.username }}
+
+                    {% else %}
+
+                        Guest
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="user-role">
+
+                    {% if user_role %}
+
+                        {{ user_role }}
+
+                    {% else %}
+
+                        User
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+    <!-- =================================================
+         PAGE CONTENT
+         ================================================= -->
+
+    <section class="content">
+
+        {% block content %}
+        {% endblock %}
+
+    </section>
+
+
+</main>
+```
+
+</div>
+
+<!-- =========================================================
+     EXTRA JAVASCRIPT
+     ========================================================= -->
+
+{% block extra_js %}
+{% endblock %}
+
+</body>
+
+</html>
